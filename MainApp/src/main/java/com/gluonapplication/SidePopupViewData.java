@@ -336,31 +336,8 @@ public class SidePopupViewData implements Runnable, DataTypes {
                            }
                      break;
                 case LABEL_OPERATION_STATUS_STRING: 
-                        Label operation = (Label) pane.lookup("#" + data.list.elementAt(i).name);
-                        if (operation != null)
-                           try {
-                              final double svrValueD2 = Double.parseDouble(svrValue);
-                              Platform.runLater(() -> {
-                                 if (svrValueD2 < 0.01) { 
-                                    operation.setText(OPERATION_STATUS_STRING.get("0"));
-                                    operation.setStyle(LABEL_STRING_STYLE + OPERATION_STATUS_COLOR.get("0"));
-                                 }
-                                 else if (svrValueD2 > 0.01 && svrValueD2 < 500) { 
-                                    operation.setText(OPERATION_STATUS_STRING.get("2"));
-                                    operation.setStyle(LABEL_STRING_STYLE + OPERATION_STATUS_COLOR.get("2"));
-                                 }
-                                 else {
-                                    operation.setText(OPERATION_STATUS_STRING.get("1"));
-                                    operation.setStyle(LABEL_STRING_STYLE + OPERATION_STATUS_COLOR.get("1"));
-                                 }
-                              });
-                           }    
-                           catch (NumberFormatException e) {
-                              Platform.runLater(() -> {
-                                 operation.setText(OPERATION_STATUS_STRING.get("255"));
-                                 operation.setStyle(LABEL_STRING_STYLE + OPERATION_STATUS_COLOR.get("255"));
-                              });
-                           }
+                case LABEL_OPERATION_STATUS_AUX: 
+                        updateOperation();
                      break;
                 case LABEL_REMOTE_PUMPING_STATUS_STRING: 
                         Label remotepumping = (Label) pane.lookup("#" + data.list.elementAt(i).name);
@@ -700,4 +677,39 @@ public class SidePopupViewData implements Runnable, DataTypes {
          }
       }
    } 
+
+    // Value now held for an element of the data set, "" if there is none
+    private String operationValue(String elementName) {
+       for (int i = 0 ; i < data.list.size() && i < data.svrValueList.size(); ++i )
+          if (data.list.elementAt(i).name.equals(elementName))
+             return data.svrValueList.elementAt(i).replace(" ", "").replace(",", ".");
+       return "";
+    }
+
+    // Reading of a gauge if it tells the operation state, NaN if not. MaxiGauge pressure status:
+    // 0 ok, 1 under range, 2 over range still tell the state; 3 sensor error, 4 sensor off, 5 no sensor do not.
+    private double operationReading(String valueElement, String statusElement) {
+       try {
+          double value = Double.parseDouble(operationValue(valueElement));
+          double status = Double.parseDouble(operationValue(statusElement));
+          return (status >= 0 && status <= 2) ? value : Double.NaN;
+       }
+       catch (NumberFormatException e) {
+          return Double.NaN;
+       }
+    }
+
+    // Operation state (VACUUM / INTERMEDIATE / IN AIR) from the operation gauge, or from its stand-in
+    // while the operation gauge is in error or off; "---" when neither can tell.
+    private void updateOperation() {
+       Label operation = (Label) pane.lookup("#Operation");
+       if (operation == null) return;
+       double reading = operationReading("Operation", "OperationST");
+       if (Double.isNaN(reading)) reading = operationReading("OperationAlt", "OperationAltST");
+       final String state = Double.isNaN(reading) ? "255" : reading < 0.01 ? "0" : reading < 500 ? "2" : "1";
+       Platform.runLater(() -> {
+          operation.setText(OPERATION_STATUS_STRING.get(state));
+          operation.setStyle(LABEL_STRING_STYLE + OPERATION_STATUS_COLOR.get(state));
+       });
+    }
 }

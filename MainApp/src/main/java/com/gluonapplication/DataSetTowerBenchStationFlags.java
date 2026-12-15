@@ -31,7 +31,9 @@ public class DataSetTowerBenchStationFlags extends DataSet {
          list.addElement(new DataElement("Venting",Type.LABEL_VENTING_STATUS_STRING,"---"));
          list.addElement(new DataElement("RemotePumping",Type.LABEL_REMOTE_PUMPING_STATUS_STRING,"---"));
       }
+      // Operation state: read on Gc1; no state while Gc1 is in error or off
       list.addElement(new DataElement("Operation",Type.LABEL_OPERATION_STATUS_STRING,"VAC_" + name + "_MG1_CH2"));
+      list.addElement(new DataElement("OperationST",Type.LABEL_OPERATION_STATUS_AUX,"VAC_" + name + "_MG1_CH2ST"));
 
       // Init
       Init();

@@ -54,7 +54,11 @@ public class DataSetTowerStationFlags extends DataSet {
          list.addElement(new DataElement("RemotePumping",Type.LABEL_REMOTE_PUMPING_STATUS_STRING,"---"));
       }
 
+      // Operation state: read on Gd1; while Gd1 is in error or off, on Gc1 (upper part of the tower)
       list.addElement(new DataElement("Operation",Type.LABEL_OPERATION_STATUS_STRING,"VAC_" + name + "_MG1_CH4"));
+      list.addElement(new DataElement("OperationST",Type.LABEL_OPERATION_STATUS_AUX,"VAC_" + name + "_MG1_CH4ST"));
+      list.addElement(new DataElement("OperationAlt",Type.LABEL_OPERATION_STATUS_AUX,"VAC_" + name + "_MG1_CH2"));
+      list.addElement(new DataElement("OperationAltST",Type.LABEL_OPERATION_STATUS_AUX,"VAC_" + name + "_MG1_CH2ST"));
      
       // Init
       Init();

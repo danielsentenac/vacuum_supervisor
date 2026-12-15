@@ -20,6 +20,7 @@ public interface DataTypes {
    /**/  RECTANGLE_VENTING_STATUS_COLOR,
    /**/  LABEL_VENTING_STATUS_STRING,
    /**/  LABEL_OPERATION_STATUS_STRING,
+   /**/  LABEL_OPERATION_STATUS_AUX, // status of the operation gauge and its stand-in (no widget)
    /**/  RECTANGLE_REMOTE_PUMPING_STATUS_COLOR,
    /**/  LABEL_REMOTE_PUMPING_STATUS_STRING,
    /**/  LABEL_RACK_STATUS_STRING,
