@@ -8,16 +8,10 @@ import java.io.OutputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
-import java.time.ZonedDateTime;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Vector;
 
-import com.gluonhq.charm.down.Services;
-import com.gluonhq.charm.down.plugins.LocalNotificationsService;
-import com.gluonhq.charm.down.plugins.Notification;
-import com.gluonhq.charm.glisten.application.MobileApplication;
-import com.gluonhq.charm.glisten.control.Alert;
-import javafx.application.Platform;
-import javafx.scene.control.Alert.AlertType;
 
 
 public class NotificationData implements Runnable, DataTypes {
@@ -33,64 +27,14 @@ public class NotificationData implements Runnable, DataTypes {
         this.name = name;
     }
 
-    private boolean hasNotification(LocalNotificationsService service, String notificationId) {
-        for (Notification notification : service.getNotifications()) {
-            if (notificationId.equals(notification.getId())) {
-                return true;
-            }
-        }
-        return false;
-    }
+    /** Alerts found in the current read cycle, and channels that could not be read. */
+    private final Set<String> raisedIds = new HashSet<>();
+    private final Set<String> unknownNames = new HashSet<>();
 
-    private void sleepQuietly(long millis) {
-        try {
-            Thread.sleep(millis);
-        } catch (Exception e) {
-        }
-    }
-
-    private void addNotification(LocalNotificationsService service, String notificationId, String message) {
-        service.getNotifications().add(new Notification(
-                notificationId,
-                message,
-                ZonedDateTime.now().plusSeconds(10),
-                () -> Platform.runLater(() -> showNotificationAlert(notificationId, message))
-        ));
-    }
-
-    private void showNotificationAlert(String notificationId, String message) {
-        Alert alert = new Alert(AlertType.WARNING, message);
-        alert.showAndWait();
-        removeNotification(notificationId);
-        openRelatedView(notificationId);
-    }
-
-    private void removeNotification(String notificationId) {
-        if (notificationId == null || notificationId.isEmpty()) {
-            return;
-        }
-        try {
-            Services.get(LocalNotificationsService.class).ifPresent(service ->
-                    service.getNotifications().removeIf(notification -> notificationId.equals(notification.getId()))
-            );
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void openRelatedView(String notificationId) {
-        String viewId = getRelatedViewId(notificationId);
-        if (viewId == null) {
-            return;
-        }
-        try {
-            Main main = (Main) MobileApplication.getInstance();
-            if (main != null) {
-                main.switchToNotificationView(viewId);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    /** Stores the alert in the common notification list (NotificationCenter). */
+    private void raise(String notificationId, String message) {
+        raisedIds.add(notificationId);
+        NotificationCenter.get().raise(name, notificationId, message);
     }
 
     public static String getRelatedViewId(String notificationId) {
@@ -328,6 +272,8 @@ public class NotificationData implements Runnable, DataTypes {
          if (initCnt++ < MAX_FR) return; // First cycle data sent by Alp maybe corrupted!!
 
          //System.out.println(data.svrValueList);
+         raisedIds.clear();
+         unknownNames.clear();
          for (int i = 0 ; i < data.list.size(); ++i ) {
              String svrValue =  data.svrValueList.elementAt(i).replace(" ", "").replace(",", ".");
              String svrUnits = " " + data.svrUnitsList.elementAt(i);
@@ -341,19 +287,13 @@ public class NotificationData implements Runnable, DataTypes {
                 svrUnits = " ";
              }
              final String value = svrValue;
+             if (isInvalidValue(value)) unknownNames.add(data.list.elementAt(i).name); // state unknown: keep its alerts
              switch (data.list.elementAt(i).type) {
                 case LABEL_TURBO_BOX_STATUS_STRING:
                      if (!"0".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "TURBO_BOX:" +data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && TURBO_BOX_STATUS_STRING.get(value) != null) {
-                                 System.out.println("CREATING NOTIFICATION TURBO_BOX:" + notificationId);
-                                 sleepQuietly(1000);
-                                 String message = notificationId + "(" + TURBO_BOX_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (TURBO_BOX_STATUS_STRING.get(value) != null) raise(notificationId, notificationId + "(" + TURBO_BOX_STATUS_STRING.get(value) + ")");
                          }
                          catch (Exception e){}
                      }
@@ -362,14 +302,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"0".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "TURBO_TEMP:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && TURBO_TEMP_STATUS_STRING.get(value) != null) {
-                                 System.out.println("CREATING NOTIFICATION TURBO_TEMP:" + notificationId);
-                                 sleepQuietly(2000);
-                                 String message = notificationId + "(" + TURBO_TEMP_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (TURBO_TEMP_STATUS_STRING.get(value) != null) raise(notificationId, notificationId + "(" + TURBO_TEMP_STATUS_STRING.get(value) + ")");
                          }
                          catch (Exception e){}
                      }
@@ -378,14 +311,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"0".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "TURBO_TEMP_BOX:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && TURBO_TEMP_BOX_STATUS_STRING.get(value) != null) {
-                                 System.out.println("CREATING NOTIFICATION TURBO_TEMP_BOX:" + notificationId);
-                                 sleepQuietly(3000);
-                                 String message = notificationId + "(" + TURBO_TEMP_BOX_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (TURBO_TEMP_BOX_STATUS_STRING.get(value) != null) raise(notificationId, notificationId + "(" + TURBO_TEMP_BOX_STATUS_STRING.get(value) + ")");
                         }
                         catch (Exception e){}
                      }
@@ -396,14 +322,7 @@ public class NotificationData implements Runnable, DataTypes {
                            int valueInt = Integer.parseInt(value); 
                            if (valueInt >=  data.list.elementAt(i).max) { 
                               String notificationId = "TURBO_POWER:" + data.list.elementAt(i).name;
-                              Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                                 if (!hasNotification(service, notificationId)) { 
-                                    System.out.println("CREATING NOTIFICATION TURBO_POWER:" + notificationId);
-                                    sleepQuietly(4000);
-                                    String message = notificationId + "(" + TURBO_POWER_STATUS_STRING.get("1") + "-> " + value + " Watt)";
-                                    addNotification(service, notificationId, message);
-                                  }
-                              });
+                              raise(notificationId, notificationId + "(" + TURBO_POWER_STATUS_STRING.get("1") + "-> " + value + " Watt)");
                             }
                          }
                          catch (Exception e){}
@@ -413,14 +332,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"1".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "GOLDEN:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && GOLDEN_STATUS_STRING.get(value)!= null) {
-                                 sleepQuietly(10000);
-                                 System.out.println("CREATING NOTIFICATION GOLDEN ALERT:" + notificationId);
-                                 String message = notificationId + "(" + GOLDEN_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                              }
-                           });
+                           if (GOLDEN_STATUS_STRING.get(value)!= null) raise(notificationId, notificationId + "(" + GOLDEN_STATUS_STRING.get(value) + ")");
                          }
                          catch (Exception e){}
                      }
@@ -429,14 +341,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"0".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "RACK:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && RACK_STATUS_STRING.get(value)!= null ) {
-                                 sleepQuietly(6000);
-                                 System.out.println("CREATING NOTIFICATION RACK ALERT:" + notificationId);
-                                 String message = notificationId + "(" + RACK_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (RACK_STATUS_STRING.get(value)!= null) raise(notificationId, notificationId + "(" + RACK_STATUS_STRING.get(value) + ")");
                         } 
                          catch (Exception e){}
                      }
@@ -445,14 +350,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"1".equals(value) && !"2".equals(value) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "VALVE:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && VALVE_STATUS_STRING.get(value)!= null ) {
-                                 sleepQuietly(7000);
-                                 System.out.println("CREATING NOTIFICATION VALVE ALERT:" + notificationId);
-                                 String message = notificationId + "(" + VALVE_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (VALVE_STATUS_STRING.get(value)!= null) raise(notificationId, notificationId + "(" + VALVE_STATUS_STRING.get(value) + ")");
                         } 
                          catch (Exception e){}
                      }
@@ -461,14 +359,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!isInvalidValue(value) && DataTypes.ipcKey(value).startsWith("-")) {
                         try {
                            String notificationId = "IONIC:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId)) {
-                                 sleepQuietly(5000);
-                                 System.out.println("CREATING NOTIFICATION IONIC ALERT:" + notificationId);
-                                 String message = notificationId + "(" + DataTypes.ipcLookup(IPC_STATUS_STRING, value) + ")";
-                                 addNotification(service, notificationId, message);
-                              }
-                           });
+                           raise(notificationId, notificationId + "(" + DataTypes.ipcLookup(IPC_STATUS_STRING, value) + ")");
                         }
                         catch (Exception e){}
                      }
@@ -477,14 +368,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (!"0".equals(DataTypes.ipcKey(value)) && !isInvalidValue(value)) {
                         try {
                            String notificationId = "IONIC ERROR:" + data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId)) {
-                                 sleepQuietly(5000);
-                                 System.out.println("CREATING NOTIFICATION IONIC ERROR ALERT:" + notificationId);
-                                 String message = notificationId + "(" + DataTypes.ipcErrorString(value) + ")";
-                                 addNotification(service, notificationId, message);
-                              }
-                           });
+                           raise(notificationId, notificationId + "(" + DataTypes.ipcErrorString(value) + ")");
                         }
                         catch (Exception e){}
                      }
@@ -493,14 +377,7 @@ public class NotificationData implements Runnable, DataTypes {
                      if (value.equals("1") ) {
                         try {
                            String notificationId = data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && OKFAILURE_STATUS_STRING.get(value)!= null ) {
-                                 sleepQuietly(8000);
-                                 System.out.println("CREATING NOTIFICATION OKFAILURE ALERT:" + notificationId);
-                                 String message = notificationId + "(" + OKFAILURE_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (OKFAILURE_STATUS_STRING.get(value)!= null) raise(notificationId, notificationId + "(" + OKFAILURE_STATUS_STRING.get(value) + ")");
                         } 
                          catch (Exception e){}
                      }
@@ -509,20 +386,15 @@ public class NotificationData implements Runnable, DataTypes {
                      if (value.equals("0")) {
                         try {
                            String notificationId = data.list.elementAt(i).name;
-                           Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                              if (!hasNotification(service, notificationId) && FAILUREOK_STATUS_STRING.get(value)!= null ) {
-                                 sleepQuietly(9000);
-                                 System.out.println("CREATING NOTIFICATION FAILUREOK ALERT:" + notificationId);
-                                 String message = notificationId + "(" + FAILUREOK_STATUS_STRING.get(value) + ")";
-                                 addNotification(service, notificationId, message);
-                               }
-                           });
+                           if (FAILUREOK_STATUS_STRING.get(value)!= null) raise(notificationId, notificationId + "(" + FAILUREOK_STATUS_STRING.get(value) + ")");
                         } 
                          catch (Exception e){}
                      }
                      break;
              }
          }
+         // alerts not found again in this complete cycle are marked as cleared
+         NotificationCenter.get().endCycle(name, raisedIds, unknownNames);
       }
       catch (IOException e) {
          PortalAccess.backendUnreachable(); // outside Virgo: log in to the firewall portal if a login is stored

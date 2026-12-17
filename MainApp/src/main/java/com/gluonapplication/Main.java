@@ -482,6 +482,14 @@ public class Main extends MobileApplication {
        }
        System.out.println("App launched from local notification: " + notificationId);
        removeNotificationById(notificationId);
+       if (NotificationCenter.SUMMARY_ID.equals(notificationId)) {
+          // the single summary notification: open the notification list
+          runOnFxThread(() -> {
+             if (startupCompleted) hideStartupSplash();
+             javafx.application.Platform.runLater(NotificationListDialog::open);
+          });
+          return;
+       }
        String viewId = NotificationData.getRelatedViewId(notificationId);
        if (viewId != null) {
           if (startupCompleted) {
