@@ -79,6 +79,12 @@ public class LayerData extends Layer implements Runnable, DataTypes {
        Pattern.compile("[-+]?\\d*\\.?\\d+(?:[eE][-+]?\\d+)?");
     private static final long RGA_RENDER_INTERVAL_MS = 5000;
     private long lastRgaRenderMs = 0;
+    /** RGA plot: decades shown on the log Y axis (tap the axis to change), and the last spectrum. */
+    private static final int[] RGA_DECADES = { 0, 2, 3, 4, 5, 6, 8 };   // 0 = auto (fit the spectrum)
+    private int rgaDecadesIndex = 0;
+    private Vector<XYChart.Data<String,Double>> lastRgaSpectrum;
+    /** Values at or below this are placeholders for "no signal" (see parseRgaChartValue). */
+    private static final double RGA_NO_SIGNAL = 1e-19;
 
     public LayerData(String _fxml, String _name) { 
         fxml = _fxml;
@@ -669,19 +675,38 @@ public class LayerData extends Layer implements Runnable, DataTypes {
        chart.layout();
        chart.setTitle("RGA:" + name);
        chart.setAnimated(false);
-       restoreRgaXAxisDefault(chart);
+       int fixedMaxAmu = rgaFixedMaxAmu();
+       if (fixedMaxAmu > 0) configureRgaFixedXAxis(chart, fixedMaxAmu);
+       else restoreRgaXAxisDefault(chart);
 
+       lastRgaSpectrum = xychartVect;
+       double lower = applyRgaYRange(chart, xychartVect);
+
+       // bars below the bottom of the axis are drawn empty; the tooltip keeps the real value
        XYChart.Series<String,Double> series = new XYChart.Series<String,Double>();
+       int offset = 0;   // bars before the spectrum (the empty mass 0 of a fixed scale)
+       if (fixedMaxAmu > 0) {
+          series.getData().add(new XYChart.Data<String,Double>(rgaCategory(0, rgaLabelStep(fixedMaxAmu)), lower));
+          offset = 1;
+       }
        for (int j = 0 ; j < xychartVect.size(); j++) {
-          series.getData().add(xychartVect.elementAt(j));
+          XYChart.Data<String,Double> d = xychartVect.elementAt(j);
+          String x = d.getXValue();
+          if (fixedMaxAmu > 0) {
+             try { x = rgaCategory(Integer.parseInt(x.trim()), rgaLabelStep(fixedMaxAmu)); } catch (NumberFormatException e) {}
+          }
+          series.getData().add(new XYChart.Data<String,Double>(x, Math.max(d.getYValue(), lower)));
        }
        chart.getData().add(series);
        chart.layout();
+       if (fixedMaxAmu > 0) showRgaFixedXLabels(chart, fixedMaxAmu);
 
        for (int j = 0 ; j < xychartVect.size(); j++) {
-          XYChart.Data<String,Double> chartData = series.getData().get(j);
+          XYChart.Data<String,Double> chartData = series.getData().get(j + offset);
+          double realValue = xychartVect.elementAt(j).getYValue();
           Tooltip tooltip = new Tooltip();
-          tooltip.setText("AMU " + chartData.getXValue() + " : " + Double.toString(chartData.getYValue()));
+          tooltip.setText("AMU " + xychartVect.elementAt(j).getXValue() + " : "
+                + (realValue <= RGA_NO_SIGNAL ? "no signal" : String.format("%.3g", realValue)));
           Tooltip.install(chartData.getNode(), tooltip);
           chartData.getNode().setOnMousePressed(new EventHandler<MouseEvent>() {
              public void handle(MouseEvent event) {
@@ -697,6 +722,143 @@ public class LayerData extends Layer implements Runnable, DataTypes {
                 }
              }
           });
+       }
+    }
+
+    /**
+     * Log Y axis range for the RGA spectrum, so that the peaks fill the plot:
+     * top = first power of 10 above the highest peak; bottom = one decade under
+     * the smallest signal (auto, 2 to 8 decades) or top minus 2/3/4/5/6/8 decades.
+     * Tapping the axis cycles auto, 2, 3, 4, 5, 6, 8.
+     * Returns the bottom of the axis.
+     */
+    private double applyRgaYRange(BarChart<String,Double> chart, Vector<XYChart.Data<String,Double>> spectrum) {
+       Object axis = chart.getYAxis();   // declared Axis<Double>, really a LogarithmicAxis (CHART.fxml)
+       if (!(axis instanceof LogarithmicAxis)) return RGA_NO_SIGNAL;
+       LogarithmicAxis yAxis = (LogarithmicAxis) axis;
+       double max = 0, min = Double.MAX_VALUE;
+       for (XYChart.Data<String,Double> d : spectrum) {
+          double y = d.getYValue();
+          if (y > RGA_NO_SIGNAL) {
+             max = Math.max(max, y);
+             min = Math.min(min, y);
+          }
+       }
+       if (yAxis.getOnMouseClicked() == null) {
+          yAxis.setOnMouseClicked(e -> {
+             rgaDecadesIndex = (rgaDecadesIndex + 1) % RGA_DECADES.length;
+             if (lastRgaSpectrum != null) renderRgaChart(lastRgaSpectrum);
+             e.consume();
+          });
+       }
+       int decades = RGA_DECADES[rgaDecadesIndex];
+       if (max <= 0) {
+          // no signal at all: empty plot on a fixed range (auto-ranging would collapse it)
+          yAxis.setLabel("LN2 Eq. Level (no signal)");
+          yAxis.setAutoRanging(false);
+          yAxis.setLowerBound(1e-14);
+          yAxis.setUpperBound(1e-8);
+          return 1e-14;
+       }
+       int top = (int) Math.ceil(Math.log10(max * 1.5));          // a little room above the highest peak
+       int bottom;
+       if (decades == 0) {
+          // auto: one decade under the smallest signal, 2 to 8 decades in all
+          bottom = (int) Math.floor(Math.log10(min)) - 1;
+          bottom = Math.max(top - 8, Math.min(bottom, top - 2));
+       } else {
+          bottom = top - decades;
+       }
+       yAxis.setLabel("LN2 Eq. Level (" + (decades == 0 ? "auto " : "") + (top - bottom) + " dec., tap)");
+       double lower = Math.pow(10, bottom), upper = Math.pow(10, top);
+       yAxis.setAutoRanging(false);
+       if (yAxis.getLowerBound() != lower || yAxis.getUpperBound() != upper) {
+          yAxis.setLowerBound(lower);
+          yAxis.setUpperBound(upper);
+       }
+       return lower;
+    }
+
+    /**
+     * Fixed AMU scale of an RGA plot: 0 to its last mass (50 for the 1500 m
+     * Ge4, 200 for the towers and Link PR, 300 for Gc4 and Link DET).
+     */
+    private int rgaFixedMaxAmu() {
+       int max = 0;
+       for (int i = 0; i < data.list.size(); i++) {
+          Type t = data.list.elementAt(i).type;
+          if (t != Type.RGA_CHART_DATA && t != Type.RGA_2_CHART_DATA) continue;
+          try {
+             max = Math.max(max, Integer.parseInt(data.list.elementAt(i).name.trim()));
+          } catch (NumberFormatException e) {
+             // not a mass number
+          }
+       }
+       return max;
+    }
+
+    /** Labelled masses: every 5 up to 50, 10 up to 100, 25 up to 200, 50 above. */
+    private static int rgaLabelStep(int maxAmu) {
+       return maxAmu <= 50 ? 5 : maxAmu <= 100 ? 10 : maxAmu <= 200 ? 25 : 50;
+    }
+
+    private static String rgaCategory(int amu, int step) {
+       return Integer.toString(amu);
+    }
+
+    /**
+     * X axis for a fixed scale: categories come from the data (auto-ranging; a
+     * category axis with fixed categories builds no tick marks), so the series
+     * starts with an empty bar at mass 0 (see renderRgaChart).
+     */
+    private void configureRgaFixedXAxis(BarChart<String,Double> chart, int maxAmu) {
+       chart.setCategoryGap(maxAmu > 100 ? 0.0 : 1.0);   // 200-300 masses: about 1 px per bar, no gap
+       chart.setBarGap(0.0);
+       if (!(chart.getXAxis() instanceof CategoryAxis)) return;
+       CategoryAxis xAxis = (CategoryAxis) chart.getXAxis();
+       xAxis.setAutoRanging(true);
+       xAxis.setGapStartAndEnd(true);
+       xAxis.setStartMargin(2.0);
+       xAxis.setEndMargin(2.0);
+       xAxis.setTickLabelRotation(0);
+       xAxis.setTickLabelGap(2.0);
+       // the axis would show (or rotate) a label per mass: ours are drawn by showRgaFixedXLabels
+       xAxis.setTickLabelsVisible(false);
+    }
+
+    /**
+     * Draws the labels of a fixed scale (0, 5, ... 50 or 0, 50, ... 300) under
+     * their bars, in a mouse-transparent pane over the chart.
+     */
+    private void showRgaFixedXLabels(BarChart<String,Double> chart, int maxAmu) {
+       if (!(chart.getXAxis() instanceof CategoryAxis) || !(chart.getParent() instanceof Pane)) return;
+       CategoryAxis xAxis = (CategoryAxis) chart.getXAxis();
+       Pane parent = (Pane) chart.getParent();
+       Pane labels = (Pane) parent.lookup("#rgaXLabels");
+       if (labels == null) {
+          labels = new Pane();
+          labels.setId("rgaXLabels");
+          labels.setMouseTransparent(true);
+          labels.setManaged(false);
+          parent.getChildren().add(labels);
+       }
+       labels.getChildren().clear();
+       chart.applyCss();
+       if (!"\nAMU".equals(xAxis.getLabel())) xAxis.setLabel("\nAMU");   // a line of room for our labels
+       chart.layout();
+       int step = rgaLabelStep(maxAmu);
+       for (int amu = 0; amu <= maxAmu; amu += step) {
+          String category = Integer.toString(amu);
+          if (!xAxis.getCategories().contains(category)) continue;
+          javafx.geometry.Point2D p = parent.sceneToLocal(
+                xAxis.localToScene(xAxis.getDisplayPosition(category), xAxis.getTickLength()));
+          if (p == null) continue;
+          Text t = new Text(category);
+          t.setFont(xAxis.getTickLabelFont());
+          t.setFill(xAxis.getTickLabelFill());
+          double w = t.getLayoutBounds().getWidth();
+          t.relocate(p.getX() - w / 2, p.getY() + 1);
+          labels.getChildren().add(t);
        }
     }
 
@@ -724,6 +886,8 @@ public class LayerData extends Layer implements Runnable, DataTypes {
        if (!(chart.getXAxis() instanceof CategoryAxis)) return;
 
        CategoryAxis xAxis = (CategoryAxis) chart.getXAxis();
+       xAxis.setTickLabelsVisible(true);
+       if ("\nAMU".equals(xAxis.getLabel())) xAxis.setLabel("AMU");
        xAxis.setAutoRanging(true);
        xAxis.setGapStartAndEnd(true);
        xAxis.setStartMargin(5.0);
