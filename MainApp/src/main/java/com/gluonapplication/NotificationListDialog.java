@@ -1,6 +1,7 @@
 package com.gluonapplication;
 
 import com.gluonhq.charm.glisten.application.MobileApplication;
+import com.gluonhq.charm.glisten.visual.MaterialDesignIcon;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -22,8 +23,8 @@ import javafx.scene.layout.VBox;
  * The notification list, opened from the bell icon of the header (or from the
  * system notification): all the alerts with their state, a switch to turn the
  * notifications on or off, and one switch per category.
- * Tapping an alert opens the related view and, for an instrument failure, the
- * detail layer of the instrument.
+ * Each alert has two buttons: remove, and show (the related view and, for an
+ * instrument failure, the detail layer of the instrument).
  */
 public class NotificationListDialog extends CompactDialog {
 
@@ -130,21 +131,31 @@ public class NotificationListDialog extends CompactDialog {
         msg.getStyleClass().add(active ? "notif-active" : "notif-cleared");
         VBox text = new VBox(0, when, msg);
         HBox.setHgrow(text, Priority.ALWAYS);
-        Button remove = new Button("\u2715");
-        remove.getStyleClass().add("notif-remove");
+        // square icon buttons: remove, then show (only these react, not the whole row)
+        Button remove = iconButton(MaterialDesignIcon.CLOSE, "Remove");
         remove.setOnAction(x -> center.dismiss(e));
-        HBox row = new HBox(4, text, remove);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.setPadding(new Insets(3, 2, 3, 4));
-        row.getStyleClass().add(active ? "notif-row-active" : "notif-row");
+        Button show = iconButton(MaterialDesignIcon.VISIBILITY, "Show the view (and the instrument)");
         if (e.viewId != null) {
-            text.setOnMouseClicked(x -> {
+            show.setOnAction(x -> {
                 hide();
                 Main main = (Main) MobileApplication.getInstance();
                 if (main != null) main.openNotificationTarget(e.id, e.viewId);   // view + instrument layer
             });
+        } else {
+            show.setDisable(true);      // no related view
         }
+        HBox row = new HBox(4, text, remove, show);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.setPadding(new Insets(3, 2, 3, 4));
+        row.getStyleClass().add(active ? "notif-row-active" : "notif-row");
         return row;
+    }
+
+    private static Button iconButton(MaterialDesignIcon icon, String tip) {
+        Button b = new Button(icon.text);
+        b.getStyleClass().add("notif-icon");
+        b.setTooltip(new javafx.scene.control.Tooltip(tip));
+        return b;
     }
 
     private static String format(LocalDateTime t) {
