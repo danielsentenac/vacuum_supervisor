@@ -22,7 +22,8 @@ import javafx.scene.layout.VBox;
  * The notification list, opened from the bell icon of the header (or from the
  * system notification): all the alerts with their state, a switch to turn the
  * notifications on or off, and one switch per category.
- * Tapping an alert opens the related view.
+ * Tapping an alert opens the related view and, for an instrument failure, the
+ * detail layer of the instrument.
  */
 public class NotificationListDialog extends CompactDialog {
 
@@ -140,7 +141,7 @@ public class NotificationListDialog extends CompactDialog {
             text.setOnMouseClicked(x -> {
                 hide();
                 Main main = (Main) MobileApplication.getInstance();
-                if (main != null) main.switchToNotificationView(e.viewId);
+                if (main != null) main.openNotificationTarget(e.id, e.viewId);   // view + instrument layer
             });
         }
         return row;

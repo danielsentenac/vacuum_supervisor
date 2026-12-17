@@ -534,6 +534,57 @@ public class Main extends MobileApplication {
        }
     }
 
+    /**
+     * Opens the view of an alert of the notification list and, for an
+     * instrument failure, the detail layer of the instrument (as when the
+     * instrument is tapped in its view), to check its details and error field.
+     * The instrument is found from the alert name: "TURBO_BOX:TOWERNE P51" ->
+     * box P51 of the TOWERNE view, "IONIC ERROR:600N P23" -> P23, "VALVE:V21 300N" -> V21.
+     */
+    public void openNotificationTarget(String notificationId, String viewId) {
+       if (viewId == null || viewId.isEmpty()) {
+          return;
+       }
+       switchToNotificationView(viewId);
+       List<String> instruments = instrumentIds(notificationId);
+       if (instruments.isEmpty()) {
+          return;
+       }
+       // after the view switch (posted with runLater): tap the instrument box
+       PauseTransition wait = new PauseTransition(Duration.millis(600));
+       wait.setOnFinished(e -> {
+          try {
+             javafx.scene.Node view = getView();
+             if (view == null) return;
+             for (String id : instruments) {
+                javafx.scene.Node box = view.lookup("#" + id);
+                if (box != null && box.getOnMouseClicked() != null) {
+                   System.out.println("Notification: open instrument " + id + " of " + viewId);
+                   box.fireEvent(new javafx.scene.input.MouseEvent(javafx.scene.input.MouseEvent.MOUSE_CLICKED,
+                         0, 0, 0, 0, javafx.scene.input.MouseButton.PRIMARY, 1,
+                         false, false, false, false, true, false, false, true, false, true, null));
+                   return;
+                }
+             }
+             System.out.println("Notification: no instrument box " + instruments + " in " + viewId);
+          } catch (Exception ex) {
+             ex.printStackTrace();
+          }
+       });
+       wait.play();
+    }
+
+    /** Instrument codes in an alert name (P51, V21, P23, Gc1...): the box ids of the views. */
+    static List<String> instrumentIds(String notificationId) {
+       List<String> ids = new java.util.ArrayList<>();
+       if (notificationId == null) return ids;
+       String name = notificationId.substring(notificationId.lastIndexOf(':') + 1);
+       for (String token : name.trim().split("[\\s/()]+")) {
+          if (token.matches("[A-Z][A-Za-z]?[0-9]{1,3}")) ids.add(token);
+       }
+       return ids;
+    }
+
     public void switchToNotificationView(String viewId) {
        if (viewId == null || viewId.isEmpty()) {
           return;

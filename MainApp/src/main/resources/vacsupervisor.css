@@ -18,6 +18,27 @@
     -fx-padding: 0 0 0 4;
     -fx-alignment: center-left;
 }
+/* header icons (back "<", "^", view icons, bell) sized like the title text */
+.app-bar-header .button.icon-toggle {
+    -fx-font-size: 1.3em;
+    -fx-padding: 0;
+    -fx-min-width: 1.5em;
+    -fx-min-height: 1.5em;
+    -fx-pref-width: 1.5em;
+    -fx-pref-height: 1.5em;
+    -fx-max-width: 1.5em;
+    -fx-max-height: 1.5em;
+}
+.app-bar-header .app-bar-icons {
+    -fx-spacing: 10;
+}
+.app-bar-header .app-bar-nav-column {
+    -fx-padding: 0 6 0 2;
+    -fx-spacing: 2;
+}
+.app-bar-header {
+    -fx-padding: 2 0 2 0;
+}
 .app-bar .app-bar-title {
     -fx-text-fill: white;
     -fx-font-size: 1.2em;
