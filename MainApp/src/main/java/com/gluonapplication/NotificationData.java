@@ -413,7 +413,7 @@ public class NotificationData implements Runnable, DataTypes {
       System.out.println(name + " Notification : started thread");
       while (true) {
          try {
-            Thread.sleep(10000);
+            Thread.sleep(1000); // same period as the views: alerts show up at once
             updateViewData();
          }
          catch (Exception e) {

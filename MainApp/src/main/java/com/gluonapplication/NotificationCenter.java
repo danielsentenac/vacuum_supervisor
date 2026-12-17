@@ -1,8 +1,6 @@
 package com.gluonapplication;
 
 import com.gluonhq.charm.down.Services;
-import com.gluonhq.charm.down.plugins.LocalNotificationsService;
-import com.gluonhq.charm.down.plugins.Notification;
 import com.gluonhq.charm.down.plugins.StorageService;
 import java.io.File;
 import java.io.FileInputStream;
@@ -10,7 +8,6 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.time.LocalDateTime;
-import java.time.ZonedDateTime;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -32,15 +29,14 @@ import javafx.collections.ObservableList;
  *   kept as "cleared" until the user removes it.
  * - Notifications can be switched off globally or per category; the choice is
  *   stored in the app private storage.
- * - On the phone a single system notification summarises the active alerts
- *   (instead of one system notification per alert); tapping it opens the list.
+ * - The alerts stay inside the app: no system (phone) notification is posted.
  *
  * raise() and endCycle() are called from the polling threads; the list is only
  * changed on the JavaFX thread.
  */
 public final class NotificationCenter {
 
-    /** Id of the single system notification. */
+    /** Id of the summary system notification of v0.8.0-0.8.1 (no longer posted). */
     public static final String SUMMARY_ID = "VACSUP_ALERTS";
 
     public static final String[] CATEGORIES = {
@@ -82,7 +78,6 @@ public final class NotificationCenter {
     private final Map<String, BooleanProperty> categoryEnabled = new LinkedHashMap<>();
     /** Alerts removed by the user while still active (id -> category): not shown again until they clear. */
     private final Map<String, String> dismissed = new LinkedHashMap<>();
-    private int notifiedCount = -1;
 
     private NotificationCenter() {
         Properties p = load();
@@ -185,29 +180,6 @@ public final class NotificationCenter {
         int n = 0;
         for (Entry e : entries) if (e.active.get()) n++;
         activeCount.set(n);
-        updateSystemNotification(n);
-    }
-
-    /** One system notification for all the active alerts, renewed only when there are new ones. */
-    private void updateSystemNotification(int n) {
-        if (n == notifiedCount || (n < notifiedCount && n > 0)) {
-            if (n < notifiedCount) notifiedCount = n;
-            return;
-        }
-        notifiedCount = n;
-        try {
-            Services.get(LocalNotificationsService.class).ifPresent(service -> {
-                service.getNotifications().removeIf(x -> SUMMARY_ID.equals(x.getId()));
-                if (n == 0) return;
-                String last = entries.isEmpty() ? "" : entries.get(0).message;
-                service.getNotifications().add(new Notification(SUMMARY_ID, "Vacuum Supervisor",
-                        n + (n == 1 ? " active alert: " : " active alerts, last: ") + last,
-                        ZonedDateTime.now().plusSeconds(2),
-                        () -> Platform.runLater(NotificationListDialog::open)));
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     // --- Stored settings
