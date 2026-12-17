@@ -20,7 +20,7 @@
 }
 /* header icons (back "<", "^", view icons, bell) sized like the title text */
 .app-bar-header .button.icon-toggle {
-    -fx-font-size: 1.3em;
+    -fx-font-size: 1.6em;
     -fx-padding: 0;
     -fx-min-width: 1.5em;
     -fx-min-height: 1.5em;
