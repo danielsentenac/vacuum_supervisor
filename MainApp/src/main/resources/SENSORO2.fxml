@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" prefHeight="1952.0" prefWidth="289.0" style="-fx-background-color: #333333;">
+<AnchorPane xmlns="http://javafx.com/javafx/10.0.1" xmlns:fx="http://javafx.com/fxml/1" prefHeight="1952.0" prefWidth="340.0" style="-fx-background-color: #333333;">
    <children>
       <TilePane layoutX="30.0" layoutY="329.0" prefHeight="81.0" prefWidth="220.0" vgap="10.0">
          <children>
@@ -66,7 +66,7 @@
             </Label>
          </children>
       </TilePane>
-      <Label fx:id="ViewName" alignment="CENTER" layoutX="50.0" layoutY="27.0" prefHeight="24.0" prefWidth="202.0" style="-fx-text-fill: #d1d1e0; -fx-font-size: 20;" text="Sensor O2">
+      <Label fx:id="ViewName" alignment="CENTER" layoutX="69.0" layoutY="27.0" prefHeight="24.0" prefWidth="202.0" style="-fx-text-fill: #d1d1e0; -fx-font-size: 20;" text="Sensor O2">
          <font>
             <Font name="System" size="20.0"/>
          </font>
@@ -76,6 +76,7 @@
             <ColumnConstraints halignment="RIGHT" prefWidth="115.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="100.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="14.0"/>
+            <ColumnConstraints halignment="CENTER" prefWidth="52.0"/>
          </columnConstraints>
          <children>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="0" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone A 60">
@@ -93,6 +94,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneA60Action" GridPane.columnIndex="3" GridPane.rowIndex="0" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="1" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone A 120">
                <font>
                   <Font size="12.0"/>
@@ -108,6 +114,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneA120Action" GridPane.columnIndex="3" GridPane.rowIndex="1" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="2" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone B 120">
                <font>
                   <Font size="12.0"/>
@@ -123,6 +134,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneB120Action" GridPane.columnIndex="3" GridPane.rowIndex="2" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="3" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone B 170">
                <font>
                   <Font size="12.0"/>
@@ -138,6 +154,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneB170Action" GridPane.columnIndex="3" GridPane.rowIndex="3" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="4" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone C 60">
                <font>
                   <Font size="12.0"/>
@@ -153,6 +174,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneC60Action" GridPane.columnIndex="3" GridPane.rowIndex="4" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="5" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone C 120">
                <font>
                   <Font size="12.0"/>
@@ -168,6 +194,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneC120Action" GridPane.columnIndex="3" GridPane.rowIndex="5" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="6" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone D 120">
                <font>
                   <Font size="12.0"/>
@@ -183,6 +214,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneD120Action" GridPane.columnIndex="3" GridPane.rowIndex="6" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="7" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone D 170">
                <font>
                   <Font size="12.0"/>
@@ -198,6 +234,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneD170Action" GridPane.columnIndex="3" GridPane.rowIndex="7" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="8" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone E 60">
                <font>
                   <Font size="12.0"/>
@@ -213,6 +254,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneE60Action" GridPane.columnIndex="3" GridPane.rowIndex="8" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="9" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone E 120">
                <font>
                   <Font size="12.0"/>
@@ -228,6 +274,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneE120Action" GridPane.columnIndex="3" GridPane.rowIndex="9" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="10" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone F 60">
                <font>
                   <Font size="12.0"/>
@@ -243,6 +294,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneF60Action" GridPane.columnIndex="3" GridPane.rowIndex="10" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="11" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone F 120">
                <font>
                   <Font size="12.0"/>
@@ -258,6 +314,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneF120Action" GridPane.columnIndex="3" GridPane.rowIndex="11" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="12" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone G 60">
                <font>
                   <Font size="12.0"/>
@@ -273,6 +334,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneG60Action" GridPane.columnIndex="3" GridPane.rowIndex="12" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="13" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Zone G 120">
                <font>
                   <Font size="12.0"/>
@@ -288,6 +354,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBZoneG120Action" GridPane.columnIndex="3" GridPane.rowIndex="13" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="14" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room 60">
                <font>
                   <Font size="12.0"/>
@@ -303,6 +374,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBCleanRoom60Action" GridPane.columnIndex="3" GridPane.rowIndex="14" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="15" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room120">
                <font>
                   <Font size="12.0"/>
@@ -318,11 +394,16 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="CBCleanRoom120Action" GridPane.columnIndex="3" GridPane.rowIndex="15" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
          </children>
       </GridPane>
-      <Line endX="270.0" fill="#cd0909" layoutX="-12.0" layoutY="1075.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
-      <Line endX="270.0" fill="#b27d38" layoutX="-12.0" layoutY="304.0" startX="22.0" stroke="#901313" strokeWidth="3.0"/>
-      <Line endX="270.0" fill="#cd0909" layoutX="-12.0" layoutY="475.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
+      <Line endX="322.0" fill="#cd0909" layoutX="-12.0" layoutY="1075.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
+      <Line endX="322.0" fill="#b27d38" layoutX="-12.0" layoutY="304.0" startX="22.0" stroke="#901313" strokeWidth="3.0"/>
+      <Line endX="322.0" fill="#cd0909" layoutX="-12.0" layoutY="475.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
       <Label fx:id="ViewName1" alignment="CENTER" layoutX="4.0" layoutY="445.0" prefHeight="24.0" prefWidth="42.0" style="-fx-text-fill: #d1d1e0; -fx-font-size: 20;" text="CB">
          <font>
             <Font name="System" size="20.0"/>
@@ -343,6 +424,7 @@
             <ColumnConstraints halignment="RIGHT" prefWidth="115.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="100.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="14.0"/>
+            <ColumnConstraints halignment="CENTER" prefWidth="52.0"/>
          </columnConstraints>
          <children>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="0" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower DX 60">
@@ -360,6 +442,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETowerDx60Action" GridPane.columnIndex="3" GridPane.rowIndex="0" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="1" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="TowerDx120">
                <font>
                   <Font size="12.0"/>
@@ -375,6 +462,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETowerDx120Action" GridPane.columnIndex="3" GridPane.rowIndex="1" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="2" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Base Room 60">
                <font>
                   <Font size="12.0"/>
@@ -390,6 +482,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NEBaseRoom60Action" GridPane.columnIndex="3" GridPane.rowIndex="2" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="3" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Base Room 120">
                <font>
                   <Font size="12.0"/>
@@ -405,6 +502,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NEBaseRoom120Action" GridPane.columnIndex="3" GridPane.rowIndex="3" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="4" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room 60">
                <font>
                   <Font size="12.0"/>
@@ -420,6 +522,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NECleanRoom60Action" GridPane.columnIndex="3" GridPane.rowIndex="4" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="5" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room 120">
                <font>
                   <Font size="12.0"/>
@@ -435,6 +542,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NECleanRoom120Action" GridPane.columnIndex="3" GridPane.rowIndex="5" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="6" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower SX 60">
                <font>
                   <Font size="12.0"/>
@@ -450,6 +562,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETowerSx60Action" GridPane.columnIndex="3" GridPane.rowIndex="6" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="7" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower SX 120">
                <font>
                   <Font size="12.0"/>
@@ -465,6 +582,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETowerSx120Action" GridPane.columnIndex="3" GridPane.rowIndex="7" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="8" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel 60">
                <font>
                   <Font size="12.0"/>
@@ -480,6 +602,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETunnel60Action" GridPane.columnIndex="3" GridPane.rowIndex="8" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="9" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel120">
                <font>
                   <Font size="12.0"/>
@@ -495,6 +622,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETunnel120Action" GridPane.columnIndex="3" GridPane.rowIndex="9" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="10" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel Door 60">
                <font>
                   <Font size="12.0"/>
@@ -510,6 +642,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETunnelDoor60Action" GridPane.columnIndex="3" GridPane.rowIndex="10" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="11" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel Door 120">
                <font>
                   <Font size="12.0"/>
@@ -525,9 +662,14 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="NETunnelDoor120Action" GridPane.columnIndex="3" GridPane.rowIndex="11" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
          </children>
       </GridPane>
-      <Line endX="270.0" fill="#cd0909" layoutX="-12.0" layoutY="1539.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
+      <Line endX="322.0" fill="#cd0909" layoutX="-12.0" layoutY="1539.0" startX="22.0" stroke="#901313" strokeMiterLimit="0.0" strokeWidth="3.0"/>
       <Label fx:id="ViewName121" alignment="CENTER" layoutX="4.0" layoutY="1510.0" prefHeight="24.0" prefWidth="42.0" style="-fx-text-fill: #d1d1e0; -fx-font-size: 20;" text="WE">
          <font>
             <Font name="System" size="20.0"/>
@@ -538,6 +680,7 @@
             <ColumnConstraints halignment="RIGHT" prefWidth="115.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="100.0"/>
             <ColumnConstraints halignment="CENTER" prefWidth="14.0"/>
+            <ColumnConstraints halignment="CENTER" prefWidth="52.0"/>
          </columnConstraints>
          <children>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="0" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower DX 60">
@@ -555,6 +698,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETowerDx60Action" GridPane.columnIndex="3" GridPane.rowIndex="0" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="1" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="TowerDx120">
                <font>
                   <Font size="12.0"/>
@@ -570,6 +718,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETowerDx120Action" GridPane.columnIndex="3" GridPane.rowIndex="1" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="2" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Base Room 60">
                <font>
                   <Font size="12.0"/>
@@ -585,6 +738,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WEBaseRoom60Action" GridPane.columnIndex="3" GridPane.rowIndex="2" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="3" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Base Room 120">
                <font>
                   <Font size="12.0"/>
@@ -600,6 +758,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WEBaseRoom120Action" GridPane.columnIndex="3" GridPane.rowIndex="3" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="4" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room 60">
                <font>
                   <Font size="12.0"/>
@@ -615,6 +778,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WECleanRoom60Action" GridPane.columnIndex="3" GridPane.rowIndex="4" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="5" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Clean Room 120">
                <font>
                   <Font size="12.0"/>
@@ -630,6 +798,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WECleanRoom120Action" GridPane.columnIndex="3" GridPane.rowIndex="5" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="6" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower SX 60">
                <font>
                   <Font size="12.0"/>
@@ -645,6 +818,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETowerSx60Action" GridPane.columnIndex="3" GridPane.rowIndex="6" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="7" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tower SX 120">
                <font>
                   <Font size="12.0"/>
@@ -660,6 +838,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETowerSx120Action" GridPane.columnIndex="3" GridPane.rowIndex="7" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="8" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel 60">
                <font>
                   <Font size="12.0"/>
@@ -675,6 +858,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETunnel60Action" GridPane.columnIndex="3" GridPane.rowIndex="8" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="9" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel120">
                <font>
                   <Font size="12.0"/>
@@ -690,6 +878,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETunnel120Action" GridPane.columnIndex="3" GridPane.rowIndex="9" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="10" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel Door 60">
                <font>
                   <Font size="12.0"/>
@@ -705,6 +898,11 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETunnelDoor60Action" GridPane.columnIndex="3" GridPane.rowIndex="10" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
             <Text GridPane.columnIndex="0" GridPane.rowIndex="11" boundsType="VISUAL" strokeType="OUTSIDE" strokeWidth="0.0" style=" -fx-fill: #d1d1e0;" text="Tunnel Door 120">
                <font>
                   <Font size="12.0"/>
@@ -720,9 +918,14 @@
                   <InnerShadow/>
                </effect>
             </Circle>
+            <Label fx:id="WETunnelDoor120Action" GridPane.columnIndex="3" GridPane.rowIndex="11" alignment="CENTER" prefWidth="52.0" text="Action" style="-fx-border-color: #cfcfcf; -fx-border-width: 1;  -fx-border-radius: 5; -fx-text-fill: #d1d1e0;">
+               <font>
+                  <Font name="System" size="11.0"/>
+               </font>
+            </Label>
          </children>
       </GridPane>
-      <Line endX="270.0" fill="#b27d38" layoutX="-10.5" layoutY="119.0" startX="22.0" stroke="#901313" strokeWidth="3.0"/>
+      <Line endX="322.0" fill="#b27d38" layoutX="-10.5" layoutY="119.0" startX="22.0" stroke="#901313" strokeWidth="3.0"/>
       <Label fx:id="ViewName111" alignment="CENTER" layoutX="5.0" layoutY="91.0" prefHeight="24.0" prefWidth="157.0" style="-fx-text-fill: #d1d1e0; -fx-font-size: 20;" text="Controller Status">
          <font>
             <Font name="System" size="20.0"/>
