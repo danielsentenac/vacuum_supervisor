@@ -382,6 +382,9 @@ public class Main extends MobileApplication {
         try {
             updateStartupProgress(0.10, "Starting...");
             Swatch.GREY.assignTo(scene);
+            // smaller header icons and popup (dialog) fonts, after the swatch so that it wins
+            java.net.URL appCss = Main.class.getResource("/vacsupervisor.css");
+            if (appCss != null) scene.getStylesheets().add(appCss.toExternalForm());
             updateStartupProgress(0.30, "Applying style");
 
             // If running on Desktop, adjust the size
