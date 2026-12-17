@@ -22,7 +22,7 @@ public class ViewVenting1 extends ViewData {
     @Override
     protected void updateAppBar(AppBar appBar) {
         appBar.setStyle("-fx-font-size: 13");
-        appBar.setTitleText(name + " View");
+        appBar.setTitleText(name);
         appBar.setNavIcon(MaterialDesignIcon.ARROW_BACK.button(e -> {
             MobileApplication.getInstance().switchToPreviousView();
         }));

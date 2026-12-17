@@ -1,9 +1,21 @@
 /*
  * Vacuum Supervisor: app-wide size adjustments on top of the Glisten swatch.
- * Sizes are in em (root font size), so they scale with the screen density.
+ * Sizes are in em, relative to the font size of the parent.
  * Glisten defaults: dialog title 1.5em, content 1.1em, dialog buttons 1em.
- * (Header icons keep their default size: in the Global View they scroll, see ViewGlobal.)
+ * Header icons keep their default size and scroll sideways (AppBarIcons).
  */
+
+/* Header (app bar): title close to the left edge */
+.app-bar {
+    -fx-padding: 0 2 0 0;
+}
+.app-bar > .nav-area {
+    -fx-padding: 0;
+}
+.app-bar > .title-box {
+    -fx-padding: 0 0 0 4;
+    -fx-alignment: center-left;
+}
 
 /* Popup windows (dialogs) */
 .dialog > .container > .label.dialog-title {
@@ -11,8 +23,22 @@
 }
 .dialog > .container > .label.dialog-content,
 .dialog > .container .label {
-    -fx-font-size: 0.95em;
+    -fx-font-size: 0.85em;
+}
+.dialog > .dialog-button-bar {
+    -fx-hgap: 6;
+    -fx-vgap: 6;
 }
 .dialog > .dialog-button-bar > .button {
-    -fx-font-size: 0.9em;
+    -fx-font-size: 0.8em;
+    -fx-text-fill: #424242;
+    -fx-background-color: #eeeeee;
+    -fx-background-radius: 4;
+    -fx-border-color: #9e9e9e;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 3 8 3 8;
+}
+.dialog > .dialog-button-bar > .button:pressed {
+    -fx-background-color: #bdbdbd;
 }

@@ -385,6 +385,7 @@ public class Main extends MobileApplication {
             // smaller header icons and popup (dialog) fonts, after the swatch so that it wins
             java.net.URL appCss = Main.class.getResource("/vacsupervisor.css");
             if (appCss != null) scene.getStylesheets().add(appCss.toExternalForm());
+            AppBarIcons.install(getAppBar()); // header icons of all views in a scrollable strip
             updateStartupProgress(0.30, "Applying style");
 
             // If running on Desktop, adjust the size

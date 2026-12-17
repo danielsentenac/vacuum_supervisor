@@ -23,7 +23,7 @@ public class ViewRemotePumps extends ViewData  {
     @Override
     protected void updateAppBar(AppBar appBar) {
         appBar.setStyle("-fx-font-size: 13");
-        appBar.setTitleText(name + " View");
+        appBar.setTitleText(name);
         appBar.setNavIcon(MaterialDesignIcon.ARROW_BACK.button(e -> {
            ViewData previousView = (ViewData) MobileApplication.getInstance().getView();
            MobileApplication.getInstance().switchToPreviousView();

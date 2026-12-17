@@ -88,7 +88,7 @@ public class ViewData extends View implements Runnable, DataTypes {
            ViewData presentView = (ViewData) MobileApplication.getInstance().getView();
            System.out.println("Switch to " + presentView.fxml + " View");
         }));
-        appBar.setTitleText(name + " View");
+        appBar.setTitleText(name);
     }
 
     protected ScrollPane createSidePopupScrollPane(Pane popupPane) {
