@@ -266,7 +266,11 @@
             </SVGPath>
          </children>
       </Group>
-      <Text fill="#d1d1e0" layoutX="210.0" layoutY="267.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="Ge4      Gc4" wrappingWidth="68.0"/>
+      <Text fill="#d1d1e0" layoutX="210.0" layoutY="267.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="Ge4      Gc4" wrappingWidth="68.0">
+         <font>
+            <Font name="System" size="12.0"/>
+         </font>
+      </Text>
       <Group fx:id="Ge4_1500N" layoutX="190.0" layoutY="262.0" onMouseClicked="#Ge4_1500N_Clicked" onMousePressed="#Ge4_1500N_Pressed" onMouseReleased="#Ge4_1500N_Released">
          <children>
             <Circle fx:id="StatusGe4_1500N" fill="#e1e4db" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE">

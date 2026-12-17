@@ -271,8 +271,16 @@
             </SVGPath>
          </children>
       </Group>
-      <Text fill="#d1d1e0" layoutX="299.0" layoutY="195.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="(2100W)" wrappingWidth="52.99998492002487"/>
-      <Text fill="#d1d1e0" layoutX="215.0" layoutY="263.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="(1500W Ge4)" wrappingWidth="80.99998492002487"/>
+      <Text fill="#d1d1e0" layoutX="299.0" layoutY="195.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="(2100W)" wrappingWidth="52.99998492002487">
+         <font>
+            <Font name="System" size="12.0"/>
+         </font>
+      </Text>
+      <Text fill="#d1d1e0" layoutX="215.0" layoutY="263.0" strokeType="OUTSIDE" strokeWidth="0.0" style="" text="(1500W Ge4)" wrappingWidth="80.99998492002487">
+         <font>
+            <Font name="System" size="12.0"/>
+         </font>
+      </Text>
       <Group fx:id="Ge4_1500W" layoutX="197.0" layoutY="259.0" onMouseClicked="#Ge4_1500W_Clicked" onMousePressed="#Ge4_1500W_Pressed" onMouseReleased="#Ge4_1500W_Released">
          <children>
             <Circle fx:id="StatusGe4_1500W" fill="#e1e4db" radius="12.0" stroke="TRANSPARENT" strokeType="INSIDE">
