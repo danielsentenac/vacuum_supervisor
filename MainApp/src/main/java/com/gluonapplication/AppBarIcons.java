@@ -33,6 +33,7 @@ public final class AppBarIcons {
     private static ScrollPane strip;
     private static VBox header;
     private static StackPane bell;
+    private static HBox row1;
     private static boolean pending;
 
     private AppBarIcons() {}
@@ -55,7 +56,7 @@ public final class AppBarIcons {
         strip.setMaxWidth(Double.MAX_VALUE);
 
         bell = createBell();
-        HBox row1 = new HBox(title, bell);
+        row1 = new HBox(title, bell);
         row1.setAlignment(Pos.CENTER_LEFT);
         row1.getStyleClass().add("app-bar-row1");
         header = new VBox(row1, strip);
@@ -97,6 +98,7 @@ public final class AppBarIcons {
         strip.setManaged(hasIcons);
         strip.setHvalue(0);
         if (bar.getTitle() != header) bar.setTitle(header);
+        Platform.runLater(AppBarIcons::fitHeight);
         // Glisten gives the title box its preferred width and the rest to its own (now
         // empty) icon area: ask for the whole bar minus the navigation icon
         if (!header.prefWidthProperty().isBound()) {
@@ -107,6 +109,21 @@ public final class AppBarIcons {
                         () -> Math.max(0, bar.getWidth() - navArea.getWidth() - 4 - bar.getPadding().getLeft() - bar.getPadding().getRight()),
                         bar.widthProperty(), navArea.widthProperty()));
             }
+        }
+    }
+
+    /**
+     * Header height from its two rows: the icon size depends on the screen
+     * density (much larger on a phone than on the desktop), so no fixed height.
+     */
+    private static void fitHeight() {
+        header.applyCss();
+        double h = row1.prefHeight(-1) + (strip.isManaged() ? icons.prefHeight(-1) : 0)
+                 + bar.getPadding().getTop() + bar.getPadding().getBottom() + 4;
+        if (Math.abs(bar.getMinHeight() - h) > 0.5) {
+            bar.setMinHeight(h);
+            bar.setPrefHeight(h);
+            bar.setMaxHeight(h);
         }
     }
 

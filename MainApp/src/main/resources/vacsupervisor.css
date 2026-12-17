@@ -9,8 +9,6 @@
 /* Header (app bar): two rows, title close to the left edge */
 .app-bar {
     -fx-padding: 0 2 0 0;
-    -fx-min-height: 76;
-    -fx-pref-height: 76;
 }
 .app-bar > .nav-area {
     -fx-padding: 0;
