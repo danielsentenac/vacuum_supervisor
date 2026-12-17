@@ -6,15 +6,18 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
 /**
- * Choice dialog of the Sensor O2 popup "Action" buttons.
+ * Choice dialog of the Sensor O2 popup action buttons.
  *
  * The command goes to the SenO2 server (olserver38) as
  *   SenO2 SETREGISTER -t <device> -t <channel> -d <value>
- * e.g. device CB_O2, channel _ZONE_A_H60_ST. SenO2 selects the detector on
- * the Sensitron panel and applies the value:
- *   1 = acknowledge, 2 = acknowledge + reset, 3 = unset, 4 = set back to normal
- * (0 = check only, not offered here). The result is in the SenO2 log; the
- * status circle shows it at the next poll.
+ * e.g. device CB_O2, channel _ZONE_A_H60_ST.
+ *
+ * Sensors (*_ST of a detector): SenO2 selects the detector on the Sensitron
+ * panel; 1 = acknowledge, 2 = acknowledge + reset, 3 = unset, 4 = set back to
+ * normal (0 = check only, not offered here).
+ * Relays (_SIREN_ST, _ELECTROVALVE_ST, _COMMAND_ELEC_ST): 1 = acknowledge,
+ * 2 = acknowledge + reset.
+ * The result is in the SenO2 log; the popup shows it at the next poll.
  */
 public class DialogO2SensorAction extends Dialog {
 
@@ -23,23 +26,36 @@ public class DialogO2SensorAction extends Dialog {
     private final String device;
     private final String channel;
 
-    public DialogO2SensorAction(String title, String _device, String _channel) {
+    private DialogO2SensorAction(String title, String text, String _device, String _channel, String[][] choices) {
        device = _device;
        channel = _channel;
        setTitleText(title);
        setAutoHide(true);
-       Label info = new Label("Reset: acknowledge and reset the alarm/fault\n"
-                            + "Unset: disable the sensor (its alarms are ignored)\n"
-                            + "Set: put an unset sensor back in service");
+       Label info = new Label(text);
        info.setWrapText(true);
        setContent(new VBox(info));
-       addChoice("RESET", "2");
-       addChoice("UNSET", "3");
-       addChoice("SET", "4");
+       for (String[] c : choices) addChoice(c[0], c[1]);
        Button cancelButton = new Button("CANCEL");
        cancelButton.setCancelButton(true);
        cancelButton.setOnAction(e -> hide());
        getButtons().add(cancelButton);
+    }
+
+    /** Dialog for a detector status channel, e.g. CB_O2 / _ZONE_A_H60_ST. */
+    public static DialogO2SensorAction forSensor(String device, String channel) {
+       return new DialogO2SensorAction(device + " " + channel.substring(1, channel.length() - 3),
+             "Reset: acknowledge and reset the alarm/fault\n"
+           + "Unset: disable the sensor (its alarms are ignored)\n"
+           + "Set: put an unset sensor back in service",
+             device, channel, new String[][] { {"RESET", "2"}, {"UNSET", "3"}, {"SET", "4"} });
+    }
+
+    /** Dialog for a panel relay (siren or electrovalve), e.g. NE_O2 / _COMMAND_ELEC_ST. */
+    public static DialogO2SensorAction forRelay(String device, String channel, String what) {
+       return new DialogO2SensorAction(device + " " + what,
+             "Acknowledge: acknowledge the " + what.toLowerCase() + "\n"
+           + "Reset: acknowledge and reset it",
+             device, channel, new String[][] { {"ACKNOWLEDGE", "1"}, {"RESET", "2"} });
     }
 
     private void addChoice(String text, String value) {
