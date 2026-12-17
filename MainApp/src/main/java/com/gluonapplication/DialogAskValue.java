@@ -4,7 +4,7 @@ import com.gluonhq.charm.glisten.control.Dialog;
 import javafx.scene.control.Button; 
 import javafx.scene.control.TextField;
 
-public class DialogAskValue extends Dialog {
+public class DialogAskValue extends CompactDialog {
 
     private ControlCommand master = ControlCommand.getInstance();
 

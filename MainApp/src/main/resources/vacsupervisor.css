@@ -1,16 +1,9 @@
 /*
  * Vacuum Supervisor: app-wide size adjustments on top of the Glisten swatch.
  * Sizes are in em (root font size), so they scale with the screen density.
- * Glisten defaults: app bar icons 1.63em, dialog title 1.5em, content 1.1em,
- * dialog buttons 1em.
+ * Glisten defaults: dialog title 1.5em, content 1.1em, dialog buttons 1em.
+ * (Header icons keep their default size: in the Global View they scroll, see ViewGlobal.)
  */
-
-/* Header (app bar) icons */
-.app-bar > .action-items > .button.icon-toggle,
-.app-bar > .nav-area > .button.icon-toggle,
-.app-bar > .app-bar-overflow-button > .button.icon-toggle {
-    -fx-font-size: 1.25em;
-}
 
 /* Popup windows (dialogs) */
 .dialog > .container > .label.dialog-title {

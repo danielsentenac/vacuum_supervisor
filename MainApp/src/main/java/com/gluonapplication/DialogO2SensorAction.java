@@ -19,7 +19,7 @@ import javafx.scene.layout.VBox;
  * 2 = acknowledge + reset.
  * The result is in the SenO2 log; the popup shows it at the next poll.
  */
-public class DialogO2SensorAction extends Dialog {
+public class DialogO2SensorAction extends CompactDialog {
 
     public static final String SERVER = "SenO2";
 
@@ -36,6 +36,7 @@ public class DialogO2SensorAction extends Dialog {
        setContent(new VBox(info));
        for (String[] c : choices) addChoice(c[0], c[1]);
        Button cancelButton = new Button("CANCEL");
+       cancelButton.setMinWidth(0);
        cancelButton.setCancelButton(true);
        cancelButton.setOnAction(e -> hide());
        getButtons().add(cancelButton);
@@ -44,22 +45,23 @@ public class DialogO2SensorAction extends Dialog {
     /** Dialog for a detector status channel, e.g. CB_O2 / _ZONE_A_H60_ST. */
     public static DialogO2SensorAction forSensor(String device, String channel) {
        return new DialogO2SensorAction(device + " " + channel.substring(1, channel.length() - 3),
-             "Reset: acknowledge and reset the alarm/fault\n"
-           + "Unset: disable the sensor (its alarms are ignored)\n"
-           + "Set: put an unset sensor back in service",
+             "RESET: ack + reset alarm/fault\n"
+           + "UNSET: disable sensor (alarms ignored)\n"
+           + "SET: back in service",
              device, channel, new String[][] { {"RESET", "2"}, {"UNSET", "3"}, {"SET", "4"} });
     }
 
     /** Dialog for a panel relay (siren or electrovalve), e.g. NE_O2 / _COMMAND_ELEC_ST. */
     public static DialogO2SensorAction forRelay(String device, String channel, String what) {
        return new DialogO2SensorAction(device + " " + what,
-             "Acknowledge: acknowledge the " + what.toLowerCase() + "\n"
-           + "Reset: acknowledge and reset it",
-             device, channel, new String[][] { {"ACKNOWLEDGE", "1"}, {"RESET", "2"} });
+             "ACK: acknowledge the " + what.toLowerCase() + "\n"
+           + "RESET: ack + reset it",
+             device, channel, new String[][] { {"ACK", "1"}, {"RESET", "2"} });
     }
 
     private void addChoice(String text, String value) {
        Button b = new Button(text);
+       b.setMinWidth(0);
        b.setOnAction(e -> {
           hide();
           ControlCommand.getInstance().setCommand(SERVER, "SETREGISTER", device, channel,

@@ -4,7 +4,7 @@ import com.gluonhq.charm.glisten.control.Dialog;
 import javafx.scene.control.Button; 
 import javafx.scene.control.PasswordField;
 
-public class DialogAskMastership extends Dialog {
+public class DialogAskMastership extends CompactDialog {
 
     private ControlCommand master = ControlCommand.getInstance();
 
